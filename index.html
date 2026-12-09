@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lahore Garrison University — Admissions, Programs & Student Portal</title>
+    <meta
+      name="description"
+      content="A user-centered, accessible redesign of the Lahore Garrison University (LGU) homepage applying all 10 of Jakob Nielsen's Usability Heuristics."
+    />
+    <meta property="og:title" content="Lahore Garrison University — HCI Heuristic Redesign" />
+    <meta
+      property="og:description"
+      content="Explore undergraduate and graduate programs, official campus gallery, fee structure, and online admissions at Lahore Garrison University."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Pure CSS3 Stylesheet (Works in file://, Live Server, and Vite) -->
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <!-- Accessibility: Skip Link for Keyboard Users -->
+    <a href="#main-content" class="sr-only skip-link">Skip to main content</a>
+
+    <!-- =====================================================================
+         HEADER: Standard 3-Zone Layout (Heuristic #4: Consistency & Standards)
+         Logo Top-Left | Single-Line Nav Center | Search & Apply Now Top-Right
+         ===================================================================== -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <!-- Zone 1: Official LGU Seal Top-Left -->
+        <a href="#top" class="brand-link" data-nav="top" aria-label="Lahore Garrison University Home">
+          <img
+            src="./src/assets/lgu-gallery/lgu-emblem.png"
+            alt="Lahore Garrison University Official Emblem"
+            class="brand-seal"
+          />
+          <span class="brand-title">Lahore Garrison University</span>
+        </a>
+
+        <!-- Zone 2: Navigation Links with Active Highlight (H1) & Mega-Menu (H6) -->
+        <nav class="primary-nav" aria-label="Primary Navigation">
+          <div class="nav-item-wrap">
+            <button
+              type="button"
+              id="mega-menu-toggle"
+              class="nav-link"
+              aria-expanded="false"
+              aria-controls="programs-mega-menu"
+            >
+              <span>Academics</span>
+              <span aria-hidden="true">▾</span>
+            </button>
+
+            <!-- Heuristic #6 (Recognition > Recall): Faculties Mega-Menu -->
+            <div
+              id="programs-mega-menu"
+              class="mega-menu"
+              role="region"
+              aria-label="LGU Faculties Menu"
+            >
+              <div class="mega-menu-head">
+                <div>
+                  <strong style="font-size: 14px">Explore LGU Faculties &amp; Degrees</strong>
+                  <p style="margin: 2px 0 0; font-size: 12px; color: #64748b">
+                    Click any faculty to filter accredited programs below.
+                  </p>
+                </div>
+                <span class="heuristic-wrap">
+                  <button type="button" class="heuristic-btn" data-h="6">H6 · Heuristic #6 applied ?</button>
+                </span>
+              </div>
+              <div class="mega-grid">
+                <button type="button" class="mega-card" data-faculty-pick="Computing & IT">
+                  <span class="mega-icon" aria-hidden="true">CS</span>
+                  <div>
+                    <strong style="font-size: 13px; display: block">Faculty of Computer Sciences</strong>
+                    <span style="font-size: 11.5px; color: #475569">BSCS · BSAI · BSSE · Cyber Security</span>
+                  </div>
+                </button>
+                <button type="button" class="mega-card" data-faculty-pick="Management Sciences">
+                  <span class="mega-icon" aria-hidden="true">MS</span>
+                  <div>
+                    <strong style="font-size: 13px; display: block">Management Sciences</strong>
+                    <span style="font-size: 11.5px; color: #475569">BBA (Hons) · Accounting &amp; Finance</span>
+                  </div>
+                </button>
+                <button type="button" class="mega-card" data-faculty-pick="Basic Sciences">
+                  <span class="mega-icon" aria-hidden="true">BS</span>
+                  <div>
+                    <strong style="font-size: 13px; display: block">Basic &amp; Applied Sciences</strong>
+                    <span style="font-size: 11.5px; color: #475569">Biotechnology · Microbiology · Physics</span>
+                  </div>
+                </button>
+                <button type="button" class="mega-card" data-faculty-pick="Social Sciences">
+                  <span class="mega-icon" aria-hidden="true">SS</span>
+                  <div>
+                    <strong style="font-size: 13px; display: block">Social Sciences &amp; Languages</strong>
+                    <span style="font-size: 11.5px; color: #475569">Psychology · English · Mass Comm</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <a href="#programs" class="nav-link" data-nav="programs">Programs</a>
+          <a href="#apply" class="nav-link" data-nav="apply">Admissions</a>
+          <a href="#campus" class="nav-link" data-nav="campus">Campus Gallery</a>
+          <a href="#faq" class="nav-link" data-nav="faq">Help &amp; FAQ</a>
+          <button type="button" class="nav-link" id="open-portal-nav">Student Login</button>
+        </nav>
+
+        <!-- Zone 3: Search Top-Right ("/" shortcut + Suggestions) & Gold Apply Now -->
+        <div class="header-actions">
+          <div class="search-box" id="global-search-wrap">
+            <span class="search-icon-left" aria-hidden="true">&#128269;</span>
+            <input
+              type="search"
+              id="global-search-input"
+              class="search-input"
+              placeholder="Search programs, fees..."
+              aria-label="Search LGU programs, fees, or help (Press / to focus)"
+              autocomplete="off"
+            />
+            <kbd class="search-kbd" title="Press / to focus search">/</kbd>
+            <div id="search-dropdown" class="search-dropdown" role="listbox" aria-label="Search suggestions"></div>
+          </div>
+
+          <button type="button" class="btn-gold" id="header-apply-btn">Apply Now</button>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobile-menu-toggle"
+            aria-expanded="false"
+            aria-label="Open navigation menu"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+
+      <!-- Responsive Mobile Drawer -->
+      <div id="mobile-drawer" class="mobile-drawer">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
+          <a href="#programs" class="btn-glass" data-mobile-nav="programs">Programs</a>
+          <a href="#apply" class="btn-glass" data-mobile-nav="apply">Admissions</a>
+          <a href="#campus" class="btn-glass" data-mobile-nav="campus">Campus Gallery</a>
+          <a href="#faq" class="btn-glass" data-mobile-nav="faq">Help &amp; FAQ</a>
+          <button type="button" class="btn-gold" id="mobile-portal-btn" style="grid-column: span 2; justify-content: center">
+            Student Login &amp; Portal
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         OPERATIONAL BAR: Breadcrumbs (H1), Recently Visited (H6), Show Heuristics
+         ===================================================================== -->
+    <div class="utility-bar">
+      <div class="container utility-inner">
+        <div class="utility-left">
+          <nav class="breadcrumbs" aria-label="Breadcrumb" id="breadcrumb-nav">
+            <button type="button" class="crumb-btn" data-nav="top">Home</button>
+            <span aria-hidden="true">/</span>
+            <span id="breadcrumb-current" style="font-weight: 700; color: #062315">Campus Overview</span>
+          </nav>
+
+          <span class="heuristic-wrap">
+            <button type="button" class="heuristic-btn" data-h="1">H1 · Heuristic #1 applied ?</button>
+          </span>
+
+          <!-- Heuristic #6: Recently Visited Pages (Saved in localStorage) -->
+          <div class="recent-trail" id="recent-trail-wrap" hidden>
+            <span>Recent:</span>
+            <span id="recent-trail-links"></span>
+          </div>
+        </div>
+
+        <div class="utility-right">
+          <span class="heuristic-wrap">
+            <button type="button" class="heuristic-btn" data-h="4" data-align="right">
+              H4 · Heuristic #4 applied ?
+            </button>
+          </span>
+
+          <button type="button" class="btn-outline" id="open-viva-table-btn" style="padding: 5px 10px; font-size: 12px">
+            Viva Audit Table
+          </button>
+
+          <button
+            type="button"
+            id="show-heuristics-toggle"
+            class="heuristics-switch"
+            role="switch"
+            aria-checked="true"
+          >
+            <span>Show Heuristics</span>
+            <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <main id="main-content">
+      <!-- ===================================================================
+           HERO SECTION: Official LGU Campus Building, Seal, Motto & Spotlight
+           =================================================================== -->
+      <section id="top" class="hero-section" aria-label="Lahore Garrison University Overview">
+        <img
+          src="./src/assets/lgu-gallery/hero-campus.webp"
+          alt="Lahore Garrison University Main Campus Building"
+          class="hero-bg-photo"
+        />
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <div class="container hero-content">
+          <div class="hero-grid">
+            <!-- Left Hero Column -->
+            <div>
+              <div class="hero-kicker-row">
+                <p class="hero-kicker">
+                  <img
+                    src="./src/assets/lgu-gallery/lgu-emblem.png"
+                    alt="LGU Emblem"
+                    style="width: 34px; height: 34px; border-radius: 50%; background: #fff; padding: 2px"
+                  />
+                  <span>Sector C, DHA Phase VI, Lahore · Spring 2027 Admissions Open</span>
+                </p>
+                <span class="heuristic-wrap">
+                  <button type="button" class="heuristic-btn" data-h="8">H8 · Heuristic #8 applied ?</button>
+                </span>
+              </div>
+
+              <h1 class="hero-title">Lahore Garrison University</h1>
+              <p class="hero-motto">We Transform From Ordinary To Extraordinary.</p>
+              <p class="hero-desc">
+                Explore HEC-accredited undergraduate and graduate degrees across Computing,
+                Management Sciences, Basic Sciences, and Humanities—with transparent semester fees
+                and a guided 3-step online application.
+              </p>
+
+              <!-- Heuristic #2: Real-world student-friendly button labels -->
+              <div class="hero-cta-row">
+                <button type="button" class="btn-emerald" id="hero-explore-btn">
+                  Explore Programs →
+                </button>
+                <button type="button" class="btn-gold" id="hero-apply-btn">Apply Now</button>
+                <button type="button" class="btn-glass" id="hero-gallery-tour-btn">
+                  ▶ Campus Documentary
+                </button>
+                <span class="heuristic-wrap">
+                  <button type="button" class="heuristic-btn" data-h="2">H2 · Heuristic #2 applied ?</button>
+                </span>
+              </div>
+
+              <!-- Heuristic #7: Returning Student Quick-Access Shortcuts -->
+              <div class="quick-access-wrap">
+                <div class="quick-access-head">
+                  <span>Quick Access Shortcuts (Shortcuts: / Search · Alt+A Apply)</span>
+                  <span class="heuristic-wrap">
+                    <button type="button" class="heuristic-btn" data-h="7" data-align="right">
+                      H7 · Heuristic #7 applied ?
+                    </button>
+                  </span>
+                </div>
+                <div class="quick-grid">
+                  <button type="button" class="quick-btn" id="quick-portal-btn">Student Login</button>
+                  <button type="button" class="quick-btn" id="quick-fee-btn">Fee Structure</button>
+                  <button type="button" class="quick-btn" id="quick-guide-btn">How to Apply</button>
+                  <button type="button" class="quick-btn" id="quick-tour-btn">Campus Gallery</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Hero Column: Interactive Real LGU Campus Spotlight -->
+            <figure class="spotlight-frame" style="margin: 0">
+              <img
+                id="spotlight-img"
+                src="./src/assets/lgu-gallery/hero-campus.webp"
+                alt="Lahore Garrison University Main Campus Building"
+                class="spotlight-img"
+              />
+              <div class="spotlight-controls">
+                <button type="button" class="spotlight-ctrl-btn" id="slide-prev" aria-label="Previous campus photo">
+                  ‹
+                </button>
+                <button type="button" class="spotlight-ctrl-btn" id="slide-toggle" aria-label="Pause slideshow">
+                  ❚❚
+                </button>
+                <button type="button" class="spotlight-ctrl-btn" id="slide-next" aria-label="Next campus photo">
+                  ›
+                </button>
+              </div>
+              <figcaption class="spotlight-caption">
+                <p class="spotlight-index" id="spotlight-index">01 / 05 · LGU CAMPUS GALLERY</p>
+                <p class="spotlight-title" id="spotlight-title">Main Academic Block, DHA Phase VI</p>
+                <p class="spotlight-sub" id="spotlight-sub">
+                  Official LGU Campus Architecture &amp; Green Courtyard
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- 4 Institutional Proof Metrics -->
+          <div class="hero-metrics">
+            <div>
+              <p class="metric-val">35+</p>
+              <p class="metric-label">Accredited BS, MS &amp; PhD Degrees across 4 Faculties</p>
+            </div>
+            <div>
+              <p class="metric-val">100%</p>
+              <p class="metric-label">Merit &amp; Armed Forces Scholarships Available</p>
+            </div>
+            <div>
+              <p class="metric-val">18</p>
+              <p class="metric-label">Air-Conditioned Campus Bus Routes across Lahore</p>
+            </div>
+            <div>
+              <p class="metric-val">18:1</p>
+              <p class="metric-label">Student-to-Faculty Ratio for Lab Mentorship</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 2: PROGRAMS & FEE TRANSPARENCY EXPLORER
+           =================================================================== -->
+      <section id="programs" class="section section-tint" aria-labelledby="programs-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker-row">
+                <p class="section-kicker">Academic Directory</p>
+                <span class="heuristic-wrap">
+                  <button type="button" class="heuristic-btn" data-h="7">H7 · Heuristic #7 applied ?</button>
+                </span>
+              </div>
+              <h2 id="programs-heading" class="section-title">Programs &amp; Fee Transparency</h2>
+              <p class="section-sub">
+                Filter by faculty, Morning/Evening shift, or keyword to compare semester fees and
+                eligibility before you apply.
+              </p>
+            </div>
+            <div class="programs-status">
+              <span class="spinner" id="programs-spinner" aria-hidden="true"></span>
+              <span id="programs-count">Showing 6 of 6 featured programs</span>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="tabs-group" role="tablist" aria-label="Filter by Faculty" id="faculty-tabs">
+              <button type="button" class="tab-btn active" data-faculty="All">All</button>
+              <button type="button" class="tab-btn" data-faculty="Computing & IT">Computing &amp; IT</button>
+              <button type="button" class="tab-btn" data-faculty="Management Sciences">Management</button>
+              <button type="button" class="tab-btn" data-faculty="Basic Sciences">Sciences</button>
+              <button type="button" class="tab-btn" data-faculty="Social Sciences">Social Sciences</button>
+            </div>
+
+            <div class="filter-right">
+              <div class="tabs-group" id="shift-tabs" aria-label="Filter by Shift">
+                <button type="button" class="tab-btn dark-active" data-shift="All">All Shifts</button>
+                <button type="button" class="tab-btn" data-shift="Morning">Morning</button>
+                <button type="button" class="tab-btn" data-shift="Evening">Evening</button>
+              </div>
+              <input
+                type="search"
+                id="program-keyword-input"
+                class="inline-filter-input"
+                placeholder="Filter by keyword..."
+                aria-label="Filter degree programs by keyword"
+              />
+            </div>
+          </div>
+
+          <div class="programs-grid" id="programs-grid"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 3: 3-STEP ONLINE ADMISSION APPLICATION FORM
+           (Heuristics #1, #3, #5, #7, #9, #10)
+           =================================================================== -->
+      <section id="apply" class="section" aria-labelledby="apply-heading">
+        <div class="container form-container">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker-row">
+                <p class="section-kicker">Spring 2027 Online Application</p>
+                <span class="heuristic-wrap">
+                  <button type="button" class="heuristic-btn" data-h="5">H5 · Heuristic #5 applied ?</button>
+                </span>
+                <span class="heuristic-wrap">
+                  <button type="button" class="heuristic-btn" data-h="9">H9 · Heuristic #9 applied ?</button>
+                </span>
+              </div>
+              <h2 id="apply-heading" class="section-title">Apply to Lahore Garrison University</h2>
+              <p class="section-sub">
+                Complete all 3 steps below. You can go back and edit any entry before final submission.
+              </p>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 8px">
+              <button type="button" class="btn-outline" id="autofill-btn">Autofill Sample Applicant</button>
+              <button type="button" class="btn-outline" id="clear-form-btn">Clear Form</button>
+            </div>
+          </div>
+
+          <!-- Heuristic #3: 1-Click Undo Clear Recovery Banner -->
+          <div id="undo-banner" class="undo-banner" role="status">
+            <span>Form entries were cleared. Want to restore your previous details?</span>
+            <div style="display: flex; gap: 8px">
+              <button type="button" class="btn-gold" id="undo-clear-btn" style="padding: 6px 12px; font-size: 12px">
+                Undo Clear
+              </button>
+              <button type="button" class="btn-glass" id="dismiss-undo-btn" style="padding: 6px 10px; font-size: 12px">
+                Dismiss
+              </button>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <!-- Heuristic #1: Form Progress Bar -->
+            <div class="progress-header">
+              <span id="progress-label">Step 1 of 3 · Personal Information</span>
+              <span id="progress-percent" style="font-family: var(--font-mono); color: var(--lgu-green)">33%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+
+            <div class="step-pills">
+              <div class="step-pill current" id="pill-1">1. Personal Info</div>
+              <div class="step-pill" id="pill-2">2. Academic &amp; Program</div>
+              <div class="step-pill" id="pill-3">3. Review &amp; Confirm</div>
+            </div>
+
+            <!-- STEP 1 -->
+            <div id="form-step-1">
+              <div class="form-grid">
+                <div class="field-group">
+                  <div class="field-label-row">
+                    <label for="f-fullname" class="field-label">Full Name <span class="req-star">*</span></label>
+                  </div>
+                  <input id="f-fullname" type="text" class="field-input" placeholder="e.g., Ayesha Siddiqui" />
+                  <p class="field-error" id="err-fullname" role="alert"></p>
+                </div>
+
+                <div class="field-group">
+                  <div class="field-label-row">
+                    <label for="f-email" class="field-label">Email Address <span class="req-star">*</span></label>
+                  </div>
+                  <input id="f-email" type="email" class="field-input" placeholder="e.g., student@gmail.com" />
+                  <p class="field-error" id="err-email" role="alert"></p>
+                </div>
+
+                <div class="field-group">
+                  <div class="field-label-row">
+                    <label for="f-cnic" class="field-label">CNIC or B-Form <span class="req-star">*</span></label>
+                    <button type="button" class="tooltip-trigger" data-tooltip="tip-cnic">Why needed?</button>
+                  </div>
+                  <div id="tip-cnic" class="tooltip-box">
+                    HEC requires your 13-digit National ID (CNIC) or B-Form to generate your Entry Test roll slip. Dashes are added automatically.
+                  </div>
+                  <input
+                    id="f-cnic"
+                    type="text"
+                    inputmode="numeric"
+                    class="field-input"
+                    style="font-family: var(--font-mono)"
+                    placeholder="35202-1234567-1"
+                  />
+                  <p class="field-error" id="err-cnic" role="alert"></p>
+                </div>
+
+                <div class="field-group">
+                  <div class="field-label-row">
+                    <label for="f-phone" class="field-label">Mobile Number <span class="req-star">*</span></label>
+                  </div>
+                  <input
+                    id="f-phone"
+                    type="tel"
+                    inputmode="numeric"
+                    class="field-input"
+                    style="font-family: var(--font-mono)"
+                    placeholder="0300-1234567"
+                  />
+                  <p class="field-error" id="err-phone" role="alert"></p>
+                </div>
+
+                <div class="field-group">
+                  <div class="field-label-row">
+                    <label for="f-dob" class="field-label">Date of Birth <span class="req-star">*</span></label>
+                  </div>
+                  <input id="f-dob" type="date" min="1990-01-01" max="2009-12-31" class="field-input" />
+                  <p class="field-error" id="err-dob" role="alert"></p>
+                </div>
+              </div>
+
+              <div class="form-nav-row">
+                <span id="step1-hint" style="font-size: 12.5px; color: var(--ink-muted)">
+                  Fill all required fields above to continue to Step 2.
+                </span>
+                <button type="button" class="btn-emerald" id="to-step-2-btn" disabled>
+                  Continue to Step 2 →
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div id="form-step-2" hidden>
+              <div class="form-grid">
+                <div class="field-group">
+                  <div class="field-label-row">
+                    <label for="f-program" class="field-label">Desired Degree Program <span class="req-star">*</span></label>
+                  </div>
+                  <select id="f-program" class="field-input"></select>
+                </div>
+
+                <div class="field-group">
+                  <div class="field-label-row">
+                    <label for="f-stream" class="field-label">Intermediate / A-Level Stream <span class="req-star">*</span></label>
+                    <button type="button" class="tooltip-trigger" data-tooltip="tip-stream">A-Levels note</button>
+                  </div>
+                  <div id="tip-stream" class="tooltip-box">
+                    A-Level applicants should select "A-Levels (IBCC Equivalence)" and enter equivalent marks out of 1100.
+                  </div>
+                  <select id="f-stream" class="field-input">
+                    <option value="">-- Select your academic background --</option>
+                    <option value="ICS (Computer Science)">ICS (Computer Science)</option>
+                    <option value="FSc Pre-Engineering">FSc Pre-Engineering</option>
+                    <option value="FSc Pre-Medical">FSc Pre-Medical</option>
+                    <option value="ICom / FA">ICom / FA</option>
+                    <option value="A-Levels (IBCC Equivalence)">A-Levels (IBCC Equivalence)</option>
+                  </select>
+                  <p class="field-error" id="err-stream" role="alert"></p>
+                </div>
+
+                <div class="field-group">
+                  <div class="field-label-row">
+                    <label for="f-marks" class="field-label">Obtained Marks (out of 1100) <span class="req-star">*</span></label>
+                  </div>
+                  <input
+                    id="f-marks"
+                    type="number"
+                    min="1"
+                    max="1100"
+                    class="field-input"
+                    style="font-family: var(--font-mono)"
+                    placeholder="e.g., 890"
+                  />
+                  <p class="field-error" id="err-marks" role="alert"></p>
+                  <p id="marks-preview" style="margin: 6px 0 0; font-size: 12px; font-weight: 600; color: var(--lgu-green)"></p>
+                </div>
+
+                <div class="field-group">
+                  <div class="field-label-row">
+                    <span class="field-label">Preferred Campus Shift</span>
+                  </div>
+                  <div class="shift-grid">
+                    <button type="button" class="shift-btn selected" data-form-shift="Morning">Morning Shift</button>
+                    <button type="button" class="shift-btn" data-form-shift="Evening">Evening Shift</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-nav-row">
+                <button type="button" class="btn-outline" id="back-to-1-btn">← Back to Personal Info</button>
+                <button type="button" class="btn-emerald" id="to-step-3-btn" disabled>
+                  Review Application →
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 3: REVIEW & CONFIRM -->
+            <div id="form-step-3" hidden>
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px">
+                <h3 style="margin: 0; font-size: 16px">Review Your Application Before Submitting</h3>
+                <span class="heuristic-wrap">
+                  <button type="button" class="heuristic-btn" data-h="3" data-align="right">
+                    H3 · Heuristic #3 applied ?
+                  </button>
+                </span>
+              </div>
+
+              <div class="review-grid">
+                <div class="review-box">
+                  <div class="review-head">
+                    <span>Personal Details</span>
+                    <button type="button" class="tooltip-trigger" id="edit-step-1-btn">Edit</button>
+                  </div>
+                  <dl class="review-dl" id="review-personal-dl"></dl>
+                </div>
+
+                <div class="review-box">
+                  <div class="review-head">
+                    <span>Academic &amp; Program</span>
+                    <button type="button" class="tooltip-trigger" id="edit-step-2-btn">Edit</button>
+                  </div>
+                  <dl class="review-dl" id="review-academic-dl"></dl>
+                </div>
+              </div>
+
+              <div class="form-nav-row">
+                <button type="button" class="btn-outline" id="back-to-2-btn">← Back</button>
+                <button type="button" class="btn-gold" id="open-confirm-submit-btn">
+                  Submit Application
+                </button>
+              </div>
+            </div>
+
+            <!-- SUBMITTED CONFIRMATION RECEIPT -->
+            <div id="form-receipt" class="receipt-box" hidden>
+              <h3 style="font-family: var(--font-serif); font-size: 26px; margin: 0">
+                Application Submitted Successfully
+              </h3>
+              <p id="receipt-summary" style="font-size: 14px; color: var(--ink-body); margin: 10px 0 0"></p>
+              <div class="ref-badge" id="receipt-ref">LGU-2027-0000</div>
+              <div>
+                <button type="button" class="btn-outline" id="reset-after-submit-btn">
+                  Start Another Application
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 4: OFFICIAL LGU CAMPUS GALLERY (lgu.edu.pk/campus-gallery)
+           & ANNOUNCEMENTS
+           =================================================================== -->
+      <section id="campus" class="section section-dark" aria-labelledby="campus-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Official Campus Gallery · lgu.edu.pk/campus-gallery</p>
+              <h2 id="campus-heading" class="section-title">Life at Lahore Garrison University</h2>
+              <p class="section-sub">
+                Explore real photographs from LGU's DHA Phase VI campus—academic blocks, laboratories,
+                student transport fleet, and athletic facilities. Click any photo to enlarge.
+              </p>
+            </div>
+          </div>
+
+          <div class="gallery-grid" id="campus-gallery-grid"></div>
+
+          <div class="news-panel">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--border-light)">
+              <h3 style="margin: 0; font-family: var(--font-serif); font-size: 22px">
+                Announcements &amp; Upcoming Events
+              </h3>
+              <span style="font-size: 12px; color: var(--ink-muted)">Click any notice for details</span>
+            </div>
+            <div id="news-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 5: HOW TO APPLY GUIDE & SEARCHABLE FAQ (Heuristic #10)
+           =================================================================== -->
+      <section id="faq" class="section section-mint" aria-labelledby="faq-heading">
+        <div class="container">
+          <div id="how-to-apply" class="section-head">
+            <div>
+              <div class="section-kicker-row">
+                <p class="section-kicker">Step-by-Step Guide</p>
+                <span class="heuristic-wrap">
+                  <button type="button" class="heuristic-btn" data-h="10">H10 · Heuristic #10 applied ?</button>
+                </span>
+              </div>
+              <h2 id="faq-heading" class="section-title">
+                How to Apply &amp; Frequently Asked Questions
+              </h2>
+            </div>
+            <button type="button" class="btn-emerald" id="open-help-from-faq">
+              Open Admissions Help Assistant
+            </button>
+          </div>
+
+          <div class="steps-grid">
+            <div class="guide-card">
+              <span class="guide-num">01</span>
+              <h3 style="margin: 0 0 6px; font-size: 16px">Choose Your Degree</h3>
+              <p style="margin: 0; font-size: 13px; color: var(--ink-body)">
+                Compare semester tuition, shifts, and eligibility in the Programs Explorer above.
+              </p>
+            </div>
+            <div class="guide-card">
+              <span class="guide-num">02</span>
+              <h3 style="margin: 0 0 6px; font-size: 16px">Complete Online Form</h3>
+              <p style="margin: 0; font-size: 13px; color: var(--ink-body)">
+                Fill out personal details and marks in the guided 3-step form (~3 minutes).
+              </p>
+            </div>
+            <div class="guide-card">
+              <span class="guide-num">03</span>
+              <h3 style="margin: 0 0 6px; font-size: 16px">Take LGU / NTS Test</h3>
+              <p style="margin: 0; font-size: 13px; color: var(--ink-body)">
+                Receive your test slip immediately or submit a valid NTS-NAT score (50+ marks).
+              </p>
+            </div>
+            <div class="guide-card">
+              <span class="guide-num">04</span>
+              <h3 style="margin: 0 0 6px; font-size: 16px">Verify &amp; Enroll</h3>
+              <p style="margin: 0; font-size: 13px; color: var(--ink-body)">
+                Check the merit list online, pay semester challan, and collect your Student ID.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-layout">
+            <div>
+              <h3 style="margin: 0 0 8px; font-family: var(--font-serif); font-size: 24px">
+                Quick Answers for Applicants
+              </h3>
+              <p style="margin: 0 0 14px; font-size: 14px; color: var(--ink-body)">
+                Search questions about entry tests, merit scholarships, or Lahore bus routes.
+              </p>
+              <input
+                type="search"
+                id="faq-search-input"
+                class="field-input"
+                placeholder="Search FAQs (e.g., bus, scholarship)..."
+                aria-label="Search Frequently Asked Questions"
+              />
+            </div>
+
+            <div class="faq-list" id="faq-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         INSTITUTIONAL FOOTER
+         ===================================================================== -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px">
+            <img
+              src="./src/assets/lgu-gallery/lgu-emblem.png"
+              alt="Lahore Garrison University Emblem"
+              style="width: 46px; height: 46px; border-radius: 50%; background: #fff; padding: 2px"
+            />
+            <div>
+              <strong style="font-family: var(--font-serif); font-size: 18px; color: #fff; display: block">
+                Lahore Garrison University
+              </strong>
+              <span style="font-size: 12px; color: var(--lgu-gold)">
+                We Transform From Ordinary To Extraordinary.
+              </span>
+            </div>
+          </div>
+          <p style="font-size: 12.5px; color: #94a3b8; margin: 0 0 10px; max-width: 360px">
+            Chartered by the Government of Punjab and recognized by the Higher Education Commission
+            (HEC) Pakistan.
+          </p>
+          <p style="font-size: 12px; margin: 4px 0">Sector C, DHA Phase VI, Lahore</p>
+          <p style="font-size: 12px; margin: 4px 0; font-family: var(--font-mono)">+92 (042) 37181821-22</p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <strong style="font-size: 13px; color: #fff">Admissions</strong>
+          <button type="button" class="footer-link" data-nav="programs">Undergraduate &amp; MS Degrees</button>
+          <button type="button" class="footer-link" id="footer-fee-btn">Fee &amp; Scholarship Calculator</button>
+          <button type="button" class="footer-link" data-nav="apply">Apply Online (Alt+A)</button>
+          <button type="button" class="footer-link" data-nav="how-to-apply">How to Apply Guide</button>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <strong style="font-size: 13px; color: #fff">Student Services &amp; HCI Lab</strong>
+          <button type="button" class="footer-link" id="footer-portal-btn">Student Login &amp; LMS Portal</button>
+          <button type="button" class="footer-link" data-nav="faq">Frequently Asked Questions</button>
+          <button type="button" class="footer-link" id="footer-audit-btn">View 10-Heuristic Viva Table</button>
+          <p style="font-size: 11px; color: #64748b; margin: 8px 0 0">
+            Shortcuts: / Search · Alt+A Apply · Esc Close Modals
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- =====================================================================
+         INTERACTIVE MODALS (All support Esc & Cancel — Heuristic #3)
+         ===================================================================== -->
+    <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-dialog" id="modal-dialog">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px">
+          <h3 id="modal-title" style="margin: 0; font-family: var(--font-serif); font-size: 21px"></h3>
+          <button type="button" class="btn-outline" id="modal-close-x" aria-label="Close dialog" style="padding: 4px 10px">
+            ✕
+          </button>
+        </div>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         FLOATING LGU ADMISSIONS HELP ASSISTANT (Heuristic #10)
+         ===================================================================== -->
+    <div class="help-floating">
+      <div id="help-drawer" class="help-drawer" role="dialog" aria-label="LGU Admissions Help Assistant">
+        <div style="padding: 12px 14px; background: var(--lgu-green); color: #fff; display: flex; justify-content: space-between; align-items: center">
+          <strong style="font-size: 13.5px">LGU Admissions Help</strong>
+          <button type="button" id="help-close-btn" aria-label="Minimize help" style="background: none; border: none; color: #fff; cursor: pointer; font-size: 16px">
+            ✕
+          </button>
+        </div>
+        <div class="help-messages" id="help-messages">
+          <div class="help-msg bot">
+            Welcome to LGU Admissions Help! Click a quick topic below or ask about fees, entry tests, or Lahore bus routes.
+          </div>
+        </div>
+        <div style="padding: 8px 12px; border-top: 1px solid var(--border-light); display: flex; flex-wrap: wrap; gap: 6px; background: #fff">
+          <button type="button" class="btn-outline" data-help-topic="Fee Structure" style="padding: 4px 8px; font-size: 11px">Fee Structure</button>
+          <button type="button" class="btn-outline" data-help-topic="Entry Test" style="padding: 4px 8px; font-size: 11px">Entry Test</button>
+          <button type="button" class="btn-outline" data-help-topic="Scholarships" style="padding: 4px 8px; font-size: 11px">Scholarships</button>
+          <button type="button" class="btn-outline" data-help-topic="Bus Routes" style="padding: 4px 8px; font-size: 11px">Bus Routes</button>
+        </div>
+        <form id="help-form" style="padding: 10px 12px; border-top: 1px solid var(--border-light); display: flex; gap: 8px; background: #fff">
+          <input type="text" id="help-input" class="field-input" placeholder="Ask about admissions..." style="padding: 7px 10px; font-size: 12.5px" />
+          <button type="submit" class="btn-emerald" style="padding: 7px 12px; font-size: 12px">Send</button>
+        </form>
+      </div>
+
+      <button type="button" id="help-fab" class="btn-gold" aria-label="Open LGU Admissions Help Assistant">
+        ? Need Help?
+      </button>
+    </div>
+
+    <!-- Vanilla JavaScript (Standard defer works on file://, Live Server, and Vite) -->
+    <script src="./src/app.js" defer></script>
+  </body>
+</html>

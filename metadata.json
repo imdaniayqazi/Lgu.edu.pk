@@ -1,0 +1,6 @@
+{
+  "name": "Lahore Garrison University — HCI Heuristic Redesign",
+  "description": "A user-centered, accessible redesign of the Lahore Garrison University (LGU) homepage applying all 10 of Jakob Nielsen's Usability Heuristics with interactive heuristic inspection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
